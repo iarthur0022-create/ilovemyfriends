@@ -73,6 +73,152 @@
 
   .intro, .profiles { position: relative; z-index: 1; }
 
+  /* ==== corrupt / glitch atmosphere ==== */
+  .scanlines {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.02) 0px,
+      rgba(255,255,255,0.02) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+    mix-blend-mode: overlay;
+  }
+
+  .glitch-bar {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgba(168,85,247,0.35);
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0;
+    animation: glitchFlash 7s ease-in-out infinite;
+  }
+
+  .glitch-bar.b2 { animation-delay: 2.3s; background: rgba(255,0,60,0.25); }
+  .glitch-bar.b3 { animation-delay: 4.6s; }
+
+  @keyframes glitchFlash {
+    0%, 96%, 100% { opacity: 0; transform: translateY(0) scaleY(1); }
+    97%   { opacity: 0.8; top: 12%; transform: translateY(0) scaleY(4); }
+    97.5% { opacity: 0.3; top: 63%; }
+    98%   { opacity: 0.6; top: 30%; }
+    98.5% { opacity: 0; }
+  }
+
+  body.flicker::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(168,85,247,0.05);
+    z-index: 4;
+    pointer-events: none;
+    animation: bodyFlicker 9s steps(1) infinite;
+  }
+
+  @keyframes bodyFlicker {
+    0%, 92%, 100% { opacity: 0; }
+    93% { opacity: 1; background: rgba(255,255,255,0.03); }
+    93.5% { opacity: 0; }
+    94% { opacity: 1; background: rgba(255,0,60,0.06); }
+    94.3% { opacity: 0; }
+  }
+
+  /* ==== creepy null hover ==== */
+  .null-card .card-name {
+    transition: color 0.15s ease;
+    display: inline-block;
+  }
+
+  .null-card:hover .card-name {
+    color: #ff0033;
+    animation: creepyGlitch 0.12s steps(2, end) infinite, creepyShift 1.1s ease-in-out infinite, colorInvert 0.4s steps(1) infinite;
+    text-shadow:
+      4px 0 #00e0ff,
+      -4px 0 #ff2d4d,
+      0 0 30px rgba(255,0,50,1);
+    font-size: 1.15em;
+  }
+
+  .null-card:hover {
+    animation: cardShakeHard 0.1s steps(2, end) infinite;
+    border-color: #ff0033;
+    border-width: 2px;
+    box-shadow: 0 0 60px rgba(255,0,50,0.7), inset 0 0 40px rgba(255,0,60,0.25);
+  }
+
+  .null-card:hover .card-bio {
+    color: #ff3355;
+    animation: bioFlicker 0.25s steps(1) infinite;
+  }
+
+  .virus-flash {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,0,40,0.15);
+    z-index: 50;
+    pointer-events: none;
+    display: none;
+    animation: virusStrobe 0.15s steps(1) infinite;
+  }
+
+  .virus-flash.active { display: block; }
+
+  @keyframes virusStrobe {
+    0%   { opacity: 0.15; background: rgba(255,0,40,0.15); }
+    50%  { opacity: 0.35; background: rgba(0,0,0,0.4); }
+    100% { opacity: 0.1; background: rgba(255,0,40,0.25); }
+  }
+
+  @keyframes colorInvert {
+    0%, 100% { filter: none; }
+    50%      { filter: invert(1); }
+  }
+
+  @keyframes cardShakeHard {
+    0%   { transform: translate(0,0) rotate(0deg); }
+    20%  { transform: translate(-4px,3px) rotate(-1deg); }
+    40%  { transform: translate(4px,-3px) rotate(1deg); }
+    60%  { transform: translate(-3px,-4px) rotate(-1deg); }
+    80%  { transform: translate(3px,4px) rotate(1deg); }
+    100% { transform: translate(0,0) rotate(0deg); }
+  }
+
+  @keyframes creepyGlitch {
+    0%   { transform: translate(0,0) skewX(0deg); }
+    25%  { transform: translate(-1px,1px) skewX(2deg); }
+    50%  { transform: translate(1px,-1px) skewX(-2deg); }
+    75%  { transform: translate(-1px,-1px) skewX(1deg); }
+    100% { transform: translate(0,0) skewX(0deg); }
+  }
+
+  @keyframes creepyShift {
+    0%, 100% { letter-spacing: 1px; }
+    50%      { letter-spacing: 4px; }
+  }
+
+  @keyframes cardShake {
+    0%   { transform: translate(0,0); }
+    25%  { transform: translate(-2px,1px); }
+    50%  { transform: translate(2px,-1px); }
+    75%  { transform: translate(-1px,-2px); }
+    100% { transform: translate(0,0); }
+  }
+
+  @keyframes bioFlicker {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.4; }
+  }
+
   .intro {
     position: relative;
     height: 100vh;
@@ -262,6 +408,7 @@
   .card:nth-child(8) { animation-delay: 1.5s; }
   .card:nth-child(9) { animation-delay: 1.7s; }
   .card:nth-child(10) { animation-delay: 1.9s; }
+  .card:nth-child(11) { animation-delay: 2.1s; }
 
   .null-card {
     background: #000000;
@@ -314,9 +461,100 @@
     from { opacity: 0; transform: translateY(15px); }
     to   { opacity: 1; transform: translateY(0); }
   }
+
+  /* ==================================================== */
+  /* ============  MEGA GLITCH ("U ARE IDIOT") =========== */
+  /* ==================================================== */
+
+  html.mega-active, body.mega-active {
+    animation: megaScreenShake 0.09s steps(2, end) infinite !important;
+  }
+
+  @keyframes megaScreenShake {
+    0%   { transform: translate(0,0); }
+    10%  { transform: translate(-14px, 6px) rotate(-0.6deg); }
+    20%  { transform: translate(16px, -8px) rotate(0.7deg); }
+    30%  { transform: translate(-18px, 4px) rotate(-0.5deg); }
+    40%  { transform: translate(12px, -12px) rotate(0.8deg); }
+    50%  { transform: translate(-10px, 10px) rotate(-0.9deg); }
+    60%  { transform: translate(18px, 2px) rotate(0.6deg); }
+    70%  { transform: translate(-16px, -6px) rotate(-0.7deg); }
+    80%  { transform: translate(10px, 12px) rotate(0.5deg); }
+    90%  { transform: translate(-12px, -4px) rotate(-0.6deg); }
+    100% { transform: translate(0,0); }
+  }
+
+  .mega-red-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 100;
+    pointer-events: none;
+    display: none;
+    mix-blend-mode: hard-light;
+    background: rgba(255,0,0,0.55);
+  }
+
+  .mega-red-overlay.active {
+    display: block;
+    animation: megaRedStrobe 0.1s steps(1) infinite;
+  }
+
+  @keyframes megaRedStrobe {
+    0%   { opacity: 0.9; background: rgba(255,0,0,0.6); }
+    33%  { opacity: 0.4; background: rgba(120,0,0,0.75); }
+    66%  { opacity: 1;   background: rgba(255,20,20,0.5); }
+    100% { opacity: 0.6; background: rgba(200,0,0,0.65); }
+  }
+
+  html.mega-active body {
+    filter: invert(0) saturate(3) contrast(1.4) hue-rotate(-15deg);
+    animation: megaInvertPulse 0.18s steps(1) infinite, megaScreenShake 0.09s steps(2, end) infinite !important;
+  }
+
+  @keyframes megaInvertPulse {
+    0%, 100% { filter: saturate(3) contrast(1.4) hue-rotate(-15deg); }
+    50%      { filter: invert(1) saturate(3) contrast(1.6); }
+  }
+
+  .glitch-symbols-layer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 101;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .glitch-symbol {
+    position: absolute;
+    color: #ff0033;
+    font-weight: 900;
+    text-shadow: 0 0 12px #ff0033, 0 0 24px #ff0033, 2px 0 #00e0ff, -2px 0 #00ff88;
+    white-space: nowrap;
+    animation: glitchSymbolPop 0.35s ease-out forwards;
+    user-select: none;
+  }
+
+  @keyframes glitchSymbolPop {
+    0%   { opacity: 0; transform: scale(0.4) rotate(var(--rot, 0deg)); }
+    15%  { opacity: 1; transform: scale(1.15) rotate(var(--rot, 0deg)); }
+    80%  { opacity: 1; }
+    100% { opacity: 0; transform: scale(0.9) rotate(var(--rot, 0deg)); }
+  }
 </style>
 </head>
-<body>
+<body class="flicker">
+
+  <div class="scanlines"></div>
+  <div class="glitch-bar"></div>
+  <div class="glitch-bar b2"></div>
+  <div class="glitch-bar b3"></div>
+  <div class="virus-flash" id="virusFlash"></div>
+  <div class="mega-red-overlay" id="megaRedOverlay"></div>
+  <div class="glitch-symbols-layer" id="glitchSymbolsLayer"></div>
+
+  <audio id="idiotAudio" preload="auto" src="idiot-audio.mp3"></audio>
 
   <div class="bg-hearts">
     <div class="bg-heart" style="left:62.7%; animation-duration:6.2s; animation-delay:2.8s; transform:scale(0.65);"></div>
@@ -461,6 +699,12 @@
         <div class="card-bio">محموس بل لبن<br>ابن البصره<br>بنمي حبك</div>
       </div>
 
+      <div class="card">
+        <div class="corner-vid"><video src="corner-vid.mp4" autoplay muted loop playsinline></video></div>
+        <div class="card-name">لابوبو</div>
+        <div class="card-bio">صكار البطات<br>ضاغطهم على الفيس<br>الاسطورة</div>
+      </div>
+
       <div class="card null-card">
         <div class="corner-vid"><video src="corner-vid.mp4" autoplay muted loop playsinline></video></div>
         <div class="card-name">NULL</div>
@@ -468,6 +712,127 @@
       </div>
     </div>
   </div>
+
+  <script>
+    (function () {
+      var nullCard = document.querySelector('.null-card');
+      var flash = document.getElementById('virusFlash');
+      var megaOverlay = document.getElementById('megaRedOverlay');
+      var symbolsLayer = document.getElementById('glitchSymbolsLayer');
+      var audio = document.getElementById('idiotAudio');
+      var htmlEl = document.documentElement;
+      var bodyEl = document.body;
+
+      var stopFlag = false;
+      var symbolTimer = null;
+      var megaTimeout = null;
+      var audioUnlocked = false;
+
+      // المتصفحات تمنع تشغيل الصوت إلا بعد تفاعل حقيقي من المستخدم (نقرة/لمسة).
+      // الـ hover لوحده ما يكفي، فنسوي "فتح قفل" أول نقرة/لمسة بأي مكان بالصفحة.
+      function unlockAudio() {
+        if (audioUnlocked || !audio) return;
+        var p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function () {
+            audio.pause();
+            audio.currentTime = 0;
+            audioUnlocked = true;
+          }).catch(function () {
+            // برضو ما اشتغل؟ بنحاول مرة ثانية بأول نقرة جاية
+          });
+        } else {
+          audio.pause();
+          audio.currentTime = 0;
+          audioUnlocked = true;
+        }
+      }
+
+      document.addEventListener('click', unlockAudio);
+      document.addEventListener('touchstart', unlockAudio, { passive: true });
+      document.addEventListener('keydown', unlockAudio);
+
+      var GLITCH_CHARS = ['أ×÷', '؟!؟', '###', '̸̢̛', '0x00', 'NULL', 'ERR', '̷̈', '死', 'خطأ', '×_×', '!!!', '¿?¿', '҉', '⌐■-■', '00110', '⚠', 'أ]]أ', '::::', '§±§'];
+
+      function spawnGlitchSymbol() {
+        var span = document.createElement('span');
+        span.className = 'glitch-symbol';
+        span.textContent = GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)];
+        var size = 14 + Math.random() * 46;
+        span.style.fontSize = size + 'px';
+        span.style.left = (Math.random() * 90) + 'vw';
+        span.style.top = (Math.random() * 90) + 'vh';
+        span.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
+        symbolsLayer.appendChild(span);
+        setTimeout(function () {
+          if (span.parentNode) span.parentNode.removeChild(span);
+        }, 400);
+      }
+
+      function startMegaEffect() {
+        stopFlag = false;
+        flash.classList.add('active');
+        megaOverlay.classList.add('active');
+        htmlEl.classList.add('mega-active');
+        bodyEl.classList.add('mega-active');
+
+        if (symbolTimer) clearInterval(symbolTimer);
+        symbolTimer = setInterval(spawnGlitchSymbol, 60);
+
+        if (audio) {
+          try {
+            audio.currentTime = 0;
+            var playPromise = audio.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(function () {
+                // ما نجح التشغيل (يمكن أول تفاعل بالصفحة) - نحاول نفتح القفل ونعيد المحاولة
+                unlockAudio();
+                audio.currentTime = 0;
+                audio.play().catch(function () {});
+              });
+            }
+            audio.onended = function () {
+              if (!stopFlag) {
+                audio.currentTime = 0;
+                audio.play().catch(function () {});
+              }
+            };
+          } catch (e) {}
+        }
+      }
+
+      function stopMegaEffect() {
+        stopFlag = true;
+        flash.classList.remove('active');
+        megaOverlay.classList.remove('active');
+        htmlEl.classList.remove('mega-active');
+        bodyEl.classList.remove('mega-active');
+
+        if (symbolTimer) {
+          clearInterval(symbolTimer);
+          symbolTimer = null;
+        }
+        symbolsLayer.innerHTML = '';
+
+        if (audio) {
+          audio.onended = null;
+          audio.pause();
+        }
+
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+
+      if (nullCard) {
+        nullCard.addEventListener('mouseenter', startMegaEffect);
+        nullCard.addEventListener('mouseleave', stopMegaEffect);
+        // اللمس على الجوال
+        nullCard.addEventListener('touchstart', function (e) {
+          startMegaEffect();
+        }, { passive: true });
+        nullCard.addEventListener('touchend', stopMegaEffect);
+      }
+    })();
+  </script>
 
 </body>
 </html>
