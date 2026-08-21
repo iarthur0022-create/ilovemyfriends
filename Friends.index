@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الخوة النظيفه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: #0a0a0a;
+    font-family: 'Cairo', sans-serif;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M16 28C16 28 3 20 3 11.5C3 7 6.5 4 10.5 4C13 4 15 5.3 16 7.2C17 5.3 19 4 21.5 4C25.5 4 29 7 29 11.5C29 20 16 28 16 28Z" fill="%23a855f7" stroke="%23000000" stroke-width="1"/></svg>') 16 16, auto;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .bg-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .bg-heart {
+    position: absolute;
+    bottom: -60px;
+    width: 22px;
+    height: 20px;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+
+  .bg-heart::before,
+  .bg-heart::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 19px;
+    background: #a855f7;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 0 10px rgba(168,85,247,0.8);
+  }
+
+  .bg-heart::before { left: 11px; transform: rotate(-45deg); transform-origin: 0 100%; }
+  .bg-heart::after  { left: -1px; transform: rotate(45deg); transform-origin: 100% 100%; }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .bg-heart:nth-child(n+36) {
+      display: none;
+    }
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    html, body {
+      cursor: auto;
+    }
+  }
+
+  .intro, .profiles { position: relative; z-index: 1; }
+
+  .intro {
+    position: relative;
+    height: 100vh;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+  }
+
+  .heart-wrap {
+    position: relative;
+    width: clamp(120px, 30vw, 200px);
+    height: clamp(108px, 27vw, 180px);
+    opacity: 0;
+    animation: appear 1s ease-out forwards;
+  }
+
+  .heart {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 90%;
+    transform: translateX(-50%) scale(0.2);
+    animation: grow 1.4s ease-out forwards, beat 1.6s ease-in-out 1.4s infinite;
+    filter: drop-shadow(0 0 12px rgba(168,85,247,0.75));
+  }
+
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 96%;
+    background: #a855f7;
+    border-radius: 50px 50px 0 0;
+    top: 0;
+    box-shadow: 0 0 25px rgba(168,85,247,0.9), 0 0 50px rgba(168,85,247,0.5);
+  }
+
+  .heart::before { left: 50%; transform: rotate(-45deg); transform-origin: 0 100%; }
+  .heart::after  { left: -10%; transform: rotate(45deg); transform-origin: 100% 100%; }
+
+  .glow-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(168,85,247,0.7);
+    border-radius: 50%;
+    transform: translate(-50%,-50%);
+    animation: pulse-ring 2.4s ease-out infinite;
+    animation-delay: 1.4s;
+  }
+
+  .title {
+    margin-top: 30px;
+    font-size: clamp(22px, 6vw, 30px);
+    font-weight: bold;
+    color: #a855f7;
+    letter-spacing: 2px;
+    opacity: 0;
+    text-shadow: 0 0 14px rgba(168,85,247,0.85);
+    animation: fadeUp 1.2s ease-out forwards;
+    animation-delay: 1.2s;
+    text-align: center;
+  }
+
+  .subtitle {
+    margin-top: 10px;
+    font-size: clamp(12px, 3.2vw, 15px);
+    color: #ccc;
+    opacity: 0;
+    animation: fadeUp 1.2s ease-out forwards;
+    animation-delay: 1.8s;
+    text-align: center;
+    padding: 0 12px;
+  }
+
+  .signature {
+    margin-top: 24px;
+    font-size: 13px;
+    color: #555;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeUp 1.2s ease-out forwards;
+    animation-delay: 2.4s;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: clamp(16px, 4vh, 30px);
+    left: 50%;
+    transform: translateX(-50%);
+    color: #444;
+    font-size: 22px;
+    opacity: 0;
+    animation: fadeUp 1s ease-out forwards, bounce 1.6s ease-in-out 3.4s infinite;
+    animation-delay: 3s;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .profiles {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(50px, 12vw, 100px) clamp(14px, 4vw, 24px) 60px;
+  }
+
+  .cards-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: clamp(12px, 3vw, 18px);
+  }
+
+  .card {
+    position: relative;
+    background: #0f0a17;
+    border: 1px solid #241033;
+    border-radius: 14px;
+    padding: clamp(18px, 4vw, 26px) clamp(16px, 4vw, 22px);
+    box-shadow: 0 0 25px rgba(168,85,247,0.25), inset 0 0 20px rgba(168,85,247,0.05);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: cardIn 0.9s ease-out forwards;
+    transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .corner-vid {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1.5px solid #a855f7;
+    box-shadow: 0 0 10px rgba(168,85,247,0.7);
+    z-index: 2;
+  }
+
+  .corner-vid video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card:hover {
+    border-color: #a855f7;
+    box-shadow: 0 0 35px rgba(168,85,247,0.5), inset 0 0 25px rgba(168,85,247,0.1);
+    transform: translateY(-4px);
+  }
+
+  .card-name {
+    font-size: clamp(17px, 4vw, 20px);
+    font-weight: bold;
+    color: #a855f7;
+    margin-bottom: 10px;
+    margin-left: 58px;
+    text-shadow: 0 0 8px rgba(168,85,247,0.7);
+  }
+
+  .card-bio {
+    font-size: clamp(13px, 3.2vw, 14px);
+    color: #bbb;
+    line-height: 1.9;
+    word-break: break-word;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.3s; }
+  .card:nth-child(3) { animation-delay: 0.5s; }
+  .card:nth-child(4) { animation-delay: 0.7s; }
+  .card:nth-child(5) { animation-delay: 0.9s; }
+  .card:nth-child(6) { animation-delay: 1.1s; }
+  .card:nth-child(7) { animation-delay: 1.3s; }
+  .card:nth-child(8) { animation-delay: 1.5s; }
+  .card:nth-child(9) { animation-delay: 1.7s; }
+  .card:nth-child(10) { animation-delay: 1.9s; }
+
+  .null-card {
+    background: #000000;
+    border: 1px solid #000000;
+    box-shadow: 0 0 25px rgba(168,85,247,0.15);
+  }
+
+  .null-card .card-name {
+    color: #444;
+    text-shadow: none;
+  }
+
+  .null-card .card-bio {
+    color: #2a2a2a;
+    letter-spacing: 1px;
+    word-break: break-all;
+  }
+
+  .null-card:hover {
+    border-color: #a855f7;
+    box-shadow: 0 0 35px rgba(168,85,247,0.5);
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes appear {
+    to { opacity: 1; }
+  }
+
+  @keyframes grow {
+    from { transform: translateX(-50%) scale(0.2); opacity: 0; }
+    to   { transform: translateX(-50%) scale(1);   opacity: 1; }
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    25%      { transform: translateX(-50%) scale(1.12); }
+    40%      { transform: translateX(-50%) scale(1); }
+  }
+
+  @keyframes pulse-ring {
+    0%   { width: 20px; height: 20px; opacity: 0.8; }
+    100% { width: 220px; height: 220px; opacity: 0; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg-hearts">
+    <div class="bg-heart" style="left:62.7%; animation-duration:6.2s; animation-delay:2.8s; transform:scale(0.65);"></div>
+    <div class="bg-heart" style="left:72.2%; animation-duration:12.1s; animation-delay:8.9s; transform:scale(0.5);"></div>
+    <div class="bg-heart" style="left:41.3%; animation-duration:6.3s; animation-delay:2.2s; transform:scale(0.96);"></div>
+    <div class="bg-heart" style="left:2.6%; animation-duration:7.8s; animation-delay:6.5s; transform:scale(1.0);"></div>
+    <div class="bg-heart" style="left:21.6%; animation-duration:11.3s; animation-delay:8.1s; transform:scale(0.41);"></div>
+    <div class="bg-heart" style="left:79.0%; animation-duration:12.3s; animation-delay:3.4s; transform:scale(0.57);"></div>
+    <div class="bg-heart" style="left:93.8%; animation-duration:9.0s; animation-delay:0.9s; transform:scale(0.51);"></div>
+    <div class="bg-heart" style="left:83.1%; animation-duration:11.4s; animation-delay:8.1s; transform:scale(1.2);"></div>
+    <div class="bg-heart" style="left:52.6%; animation-duration:14.8s; animation-delay:3.8s; transform:scale(1.01);"></div>
+    <div class="bg-heart" style="left:81.3%; animation-duration:11.6s; animation-delay:8.6s; transform:scale(1.04);"></div>
+    <div class="bg-heart" style="left:69.0%; animation-duration:6.4s; animation-delay:2.3s; transform:scale(0.72);"></div>
+    <div class="bg-heart" style="left:7.8%; animation-duration:8.1s; animation-delay:1.0s; transform:scale(0.71);"></div>
+    <div class="bg-heart" style="left:62.3%; animation-duration:9.3s; animation-delay:3.7s; transform:scale(0.63);"></div>
+    <div class="bg-heart" style="left:26.2%; animation-duration:14.4s; animation-delay:6.5s; transform:scale(1.07);"></div>
+    <div class="bg-heart" style="left:16.8%; animation-duration:12.6s; animation-delay:1.6s; transform:scale(0.82);"></div>
+    <div class="bg-heart" style="left:97.0%; animation-duration:11.8s; animation-delay:5.6s; transform:scale(1.15);"></div>
+    <div class="bg-heart" style="left:82.6%; animation-duration:13.0s; animation-delay:2.3s; transform:scale(0.44);"></div>
+    <div class="bg-heart" style="left:30.9%; animation-duration:8.4s; animation-delay:2.1s; transform:scale(1.44);"></div>
+    <div class="bg-heart" style="left:85.9%; animation-duration:8.8s; animation-delay:6.6s; transform:scale(0.84);"></div>
+    <div class="bg-heart" style="left:89.6%; animation-duration:10.1s; animation-delay:2.6s; transform:scale(0.67);"></div>
+    <div class="bg-heart" style="left:55.0%; animation-duration:8.4s; animation-delay:5.8s; transform:scale(1.39);"></div>
+    <div class="bg-heart" style="left:39.1%; animation-duration:8.0s; animation-delay:10.0s; transform:scale(0.96);"></div>
+    <div class="bg-heart" style="left:8.9%; animation-duration:6.4s; animation-delay:1.1s; transform:scale(1.09);"></div>
+    <div class="bg-heart" style="left:77.6%; animation-duration:9.8s; animation-delay:0.6s; transform:scale(0.82);"></div>
+    <div class="bg-heart" style="left:97.6%; animation-duration:10.8s; animation-delay:9.7s; transform:scale(1.35);"></div>
+    <div class="bg-heart" style="left:1.1%; animation-duration:12.5s; animation-delay:6.8s; transform:scale(0.99);"></div>
+    <div class="bg-heart" style="left:26.1%; animation-duration:11.8s; animation-delay:1.1s; transform:scale(0.88);"></div>
+    <div class="bg-heart" style="left:44.5%; animation-duration:14.6s; animation-delay:8.8s; transform:scale(0.69);"></div>
+    <div class="bg-heart" style="left:49.1%; animation-duration:7.6s; animation-delay:9.1s; transform:scale(1.36);"></div>
+    <div class="bg-heart" style="left:29.2%; animation-duration:11.8s; animation-delay:6.1s; transform:scale(0.57);"></div>
+    <div class="bg-heart" style="left:74.7%; animation-duration:10.9s; animation-delay:7.8s; transform:scale(0.98);"></div>
+    <div class="bg-heart" style="left:0.1%; animation-duration:8.9s; animation-delay:0.2s; transform:scale(1.42);"></div>
+    <div class="bg-heart" style="left:86.1%; animation-duration:13.5s; animation-delay:3.1s; transform:scale(0.46);"></div>
+    <div class="bg-heart" style="left:86.0%; animation-duration:14.5s; animation-delay:0.9s; transform:scale(0.93);"></div>
+    <div class="bg-heart" style="left:6.8%; animation-duration:12.8s; animation-delay:7.7s; transform:scale(0.54);"></div>
+    <div class="bg-heart" style="left:46.6%; animation-duration:10.9s; animation-delay:2.7s; transform:scale(1.36);"></div>
+    <div class="bg-heart" style="left:41.5%; animation-duration:7.9s; animation-delay:5.4s; transform:scale(1.2);"></div>
+    <div class="bg-heart" style="left:19.7%; animation-duration:8.8s; animation-delay:10.0s; transform:scale(1.11);"></div>
+    <div class="bg-heart" style="left:42.9%; animation-duration:10.7s; animation-delay:1.2s; transform:scale(0.65);"></div>
+    <div class="bg-heart" style="left:33.1%; animation-duration:11.3s; animation-delay:2.3s; transform:scale(0.64);"></div>
+    <div class="bg-heart" style="left:7.0%; animation-duration:11.7s; animation-delay:2.3s; transform:scale(1.4);"></div>
+    <div class="bg-heart" style="left:84.2%; animation-duration:6.6s; animation-delay:2.4s; transform:scale(1.14);"></div>
+    <div class="bg-heart" style="left:21.0%; animation-duration:7.2s; animation-delay:9.4s; transform:scale(1.03);"></div>
+    <div class="bg-heart" style="left:46.3%; animation-duration:13.1s; animation-delay:8.1s; transform:scale(0.61);"></div>
+    <div class="bg-heart" style="left:9.5%; animation-duration:9.9s; animation-delay:4.2s; transform:scale(0.91);"></div>
+    <div class="bg-heart" style="left:71.4%; animation-duration:12.1s; animation-delay:9.8s; transform:scale(0.51);"></div>
+    <div class="bg-heart" style="left:39.5%; animation-duration:9.1s; animation-delay:8.6s; transform:scale(0.67);"></div>
+    <div class="bg-heart" style="left:18.6%; animation-duration:10.0s; animation-delay:4.2s; transform:scale(0.71);"></div>
+    <div class="bg-heart" style="left:24.5%; animation-duration:14.3s; animation-delay:4.4s; transform:scale(1.35);"></div>
+    <div class="bg-heart" style="left:53.9%; animation-duration:6.5s; animation-delay:10.0s; transform:scale(1.32);"></div>
+    <div class="bg-heart" style="left:95.0%; animation-duration:14.3s; animation-delay:8.5s; transform:scale(0.58);"></div>
+    <div class="bg-heart" style="left:47.6%; animation-duration:7.9s; animation-delay:4.0s; transform:scale(0.46);"></div>
+    <div class="bg-heart" style="left:37.1%; animation-duration:14.9s; animation-delay:2.7s; transform:scale(1.26);"></div>
+    <div class="bg-heart" style="left:44.6%; animation-duration:9.8s; animation-delay:9.6s; transform:scale(1.49);"></div>
+    <div class="bg-heart" style="left:54.5%; animation-duration:12.5s; animation-delay:1.5s; transform:scale(0.73);"></div>
+    <div class="bg-heart" style="left:94.9%; animation-duration:11.2s; animation-delay:5.4s; transform:scale(1.22);"></div>
+    <div class="bg-heart" style="left:5.6%; animation-duration:11.3s; animation-delay:5.0s; transform:scale(1.34);"></div>
+    <div class="bg-heart" style="left:15.4%; animation-duration:14.6s; animation-delay:0.8s; transform:scale(0.6);"></div>
+    <div class="bg-heart" style="left:58.3%; animation-duration:12.1s; animation-delay:2.4s; transform:scale(0.53);"></div>
+    <div class="bg-heart" style="left:87.2%; animation-duration:8.2s; animation-delay:5.9s; transform:scale(1.08);"></div>
+    <div class="bg-heart" style="left:41.1%; animation-duration:11.3s; animation-delay:5.2s; transform:scale(1.43);"></div>
+    <div class="bg-heart" style="left:20.0%; animation-duration:12.4s; animation-delay:2.4s; transform:scale(0.84);"></div>
+    <div class="bg-heart" style="left:65.8%; animation-duration:8.7s; animation-delay:3.2s; transform:scale(1.23);"></div>
+    <div class="bg-heart" style="left:7.1%; animation-duration:10.1s; animation-delay:10.0s; transform:scale(1.5);"></div>
+    <div class="bg-heart" style="left:7.2%; animation-duration:7.9s; animation-delay:2.7s; transform:scale(1.43);"></div>
+    <div class="bg-heart" style="left:86.3%; animation-duration:13.9s; animation-delay:3.7s; transform:scale(0.57);"></div>
+    <div class="bg-heart" style="left:81.7%; animation-duration:12.3s; animation-delay:6.1s; transform:scale(1.49);"></div>
+    <div class="bg-heart" style="left:64.1%; animation-duration:6.1s; animation-delay:8.2s; transform:scale(0.73);"></div>
+    <div class="bg-heart" style="left:65.0%; animation-duration:14.5s; animation-delay:1.3s; transform:scale(0.53);"></div>
+    <div class="bg-heart" style="left:10.5%; animation-duration:11.0s; animation-delay:2.7s; transform:scale(1.07);"></div>
+
+  </div>
+
+  <div class="intro">
+    <div class="heart-wrap">
+      <div class="glow-ring"></div>
+      <div class="heart"></div>
+    </div>
+
+    <div class="title">الخوة النظيفه</div>
+    <div class="subtitle">فسوه , ضراط , ارثر يحب اثر</div>
+    <div class="signature">by dev.arthur</div>
+
+    <div class="scroll-hint">&#8595;</div>
+  </div>
+
+  <div class="profiles">
+    <div class="cards-row">
+      <div class="card">
+        <div class="corner-vid"><video src="corner-vid.mp4" autoplay muted loop playsinline></video></div>
+        <div class="card-name">ارثر</div>
+        <div class="card-bio">NULL<br>متوحد يكره نفسه يحب اثر ومعوق</div>
+      </div>
+
+      <div class="card">
+        <div class="corner-vid"><video src="corner-vid.mp4" autoplay muted loop playsinline></video></div>
+        <div class="card-name">ايوب</div>
+        <div class="card-bio">احسن شخص ممكن تتعرف عليه<br>اسطورة<br>دادي<br>معضل<br>محبوب الجماهير</div>
+      </div>
+
+      <div class="card">
+        <div class="corner-vid"><video src="corner-vid.mp4" autoplay muted loop playsinline></video></div>
+        <div class="card-name">اثر</div>
+        <div class="card-bio">بس ل ارثر</div>
+      </div>
+
+      <div class="card">
+        <div class="corner-vid"><video src="corner-vid.mp4" autoplay muted loop playsinline></video></div>
+        <div class="card-name">بطه</div>
+        <div class="card-bio">اسطورة peak<br>محنك ماين pvper قوي<br>ويحبه ارثر</div>
+      </div>
+
+      <div class="card">
+        <div class="corner-vid"><video src="corner-vid.mp4" autoplay muted loop playsinline></video></div>
+        <div class="card-name">سنو</div>
+        <div class="card-bio">arthur twin<br>arthur says for snow : it all yours</div>
+      </div>
+
+      <div class="card">
+        <div class="corner-vid"><video src="corner-vid.mp4" autoplay muted loop playsinline></video></div>
+        <div class="card-name">Dayz</div>
+        <div class="card-bio">خوش بنيه</div>
+      </div>
+
+      <div class="card">
+        <div class="corner-vid"><video src="corner-vid.mp4" autoplay muted loop playsinline></video></div>
+        <div class="card-name">Masseria</div>
+        <div class="card-bio">da biggest bird</div>
+      </div>
+
+      <div class="card">
+        <div class="corner-vid"><video src="corner-vid.mp4" autoplay muted loop playsinline></video></div>
+        <div class="card-name">سعد</div>
+        <div class="card-bio">bro U R MY BLOOD BROTHER I LOVE YA</div>
+      </div>
+
+      <div class="card">
+        <div class="corner-vid"><video src="corner-vid.mp4" autoplay muted loop playsinline></video></div>
+        <div class="card-name">محموس</div>
+        <div class="card-bio">محموس بل لبن<br>ابن البصره<br>بنمي حبك</div>
+      </div>
+
+      <div class="card null-card">
+        <div class="corner-vid"><video src="corner-vid.mp4" autoplay muted loop playsinline></video></div>
+        <div class="card-name">NULL</div>
+        <div class="card-bio">أ]]أ×÷:{أ]ٍ،لإ&gt;أ{]&gt;ـ/أ,ـ (:</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
