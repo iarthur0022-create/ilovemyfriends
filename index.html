@@ -1,3 +1,4 @@
+===ByDevArthur===
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -73,7 +74,7 @@
 
   .intro, .profiles { position: relative; z-index: 1; }
 
-  /* ==== corrupt / glitch atmosphere ==== */
+
   .scanlines {
     position: fixed;
     top: 0; left: 0;
@@ -132,7 +133,6 @@
     94.3% { opacity: 0; }
   }
 
-  /* ==== creepy null hover ==== */
   .null-card .card-name {
     transition: color 0.15s ease;
     display: inline-block;
@@ -462,10 +462,7 @@
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  /* ==================================================== */
-  /* ============  MEGA GLITCH ("U ARE IDIOT") =========== */
-  /* ==================================================== */
-
+ 
   html.mega-active, body.mega-active {
     animation: megaScreenShake 0.09s steps(2, end) infinite !important;
   }
@@ -728,8 +725,7 @@
       var megaTimeout = null;
       var audioUnlocked = false;
 
-      // المتصفحات تمنع تشغيل الصوت إلا بعد تفاعل حقيقي من المستخدم (نقرة/لمسة).
-      // الـ hover لوحده ما يكفي، فنسوي "فتح قفل" أول نقرة/لمسة بأي مكان بالصفحة.
+    
       function unlockAudio() {
         if (audioUnlocked || !audio) return;
         var p = audio.play();
@@ -739,7 +735,7 @@
             audio.currentTime = 0;
             audioUnlocked = true;
           }).catch(function () {
-            // برضو ما اشتغل؟ بنحاول مرة ثانية بأول نقرة جاية
+          
           });
         } else {
           audio.pause();
@@ -785,7 +781,7 @@
             var playPromise = audio.play();
             if (playPromise && typeof playPromise.catch === 'function') {
               playPromise.catch(function () {
-                // ما نجح التشغيل (يمكن أول تفاعل بالصفحة) - نحاول نفتح القفل ونعيد المحاولة
+                
                 unlockAudio();
                 audio.currentTime = 0;
                 audio.play().catch(function () {});
@@ -825,7 +821,7 @@
       if (nullCard) {
         nullCard.addEventListener('mouseenter', startMegaEffect);
         nullCard.addEventListener('mouseleave', stopMegaEffect);
-        // اللمس على الجوال
+      
         nullCard.addEventListener('touchstart', function (e) {
           startMegaEffect();
         }, { passive: true });
